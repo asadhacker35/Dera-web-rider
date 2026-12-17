@@ -8,6 +8,7 @@ const __dirname = path.dirname(__filename);
 
 const BLOCKED_TOP_LEVEL = new Set([
   'node_modules',
+  'scripts',
   'server.js',
   'server.test.mjs',
   'package.json',
@@ -68,6 +69,10 @@ export function createApp(rootDir = __dirname) {
       setHeaders(res, filePath) {
         if (filePath.endsWith('.webmanifest')) {
           res.type('application/manifest+json');
+        }
+        const base = path.basename(filePath);
+        if (base === 'sw.js' || base === 'index.html') {
+          res.setHeader('Cache-Control', 'no-cache');
         }
       },
     }),

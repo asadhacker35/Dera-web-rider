@@ -115,7 +115,7 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
   },
   {
     "url": "js/rider.js",
-    "revision": "7199529e52a85b2d924573374585a97a"
+    "revision": "56067da191ea86f535f7dc3f34f93300"
   },
   {
     "url": "css/styles.css",

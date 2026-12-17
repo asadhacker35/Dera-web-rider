@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node -e \"import('node:fs').then(fs => { for (const f of ['index.html', 'js/rider.js', 'css/styles.css', 'server.js']) { if (!fs.existsSync(f)) throw new Error('Missing required asset: ' + f); } console.log('Build check passed: rider static bundle ready.'); })\"",
-    "lint": "node --check server.js && node --check server.test.mjs && node --check js/rider.js && node --check sw.js",
+    "build": "node scripts/verify-build.mjs",
+    "lint": "node --check server.js && node --check server.test.mjs && node --check scripts/verify-build.mjs && node --check js/rider.js && node --check sw.js",
     "test": "node --test server.test.mjs"
   },
   "dependencies": {
