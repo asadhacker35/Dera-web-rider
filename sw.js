@@ -99,7 +99,7 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
   },
   {
     "url": "index.html",
-    "revision": "6beea3171da764bc0a0d4eaf6ab2fea8"
+    "revision": "940f69cfd55ad66301f82e3e411bebb2"
   },
   {
     "url": "firebase-messaging-sw.js",
@@ -122,8 +122,8 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": "c20b226646df833f2fdee50d1ea926f4"
   },
   {
-    "url": "css/premium-3d-theme.css",
-    "revision": "619f6d840a5cc3e66e8333f4a765e19c"
+    "url": "css/premium-theme.css",
+    "revision": "35941906815eae6c7818fd9f26f018f4"
   },
   {
     "url": "branding/rider/apple-touch-icon.png",
