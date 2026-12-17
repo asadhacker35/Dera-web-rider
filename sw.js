@@ -76,58 +76,80 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
    * requests for URLs in the manifest.
    * See https://goo.gl/S9QRab
    */
-  workbox.precacheAndRoute([{
+  workbox.precacheAndRoute([
+  {
     "url": "sw-notifications.js",
     "revision": "465aaca6f0a80b8b6c9da700af040815"
-  }, {
+  },
+  {
     "url": "registerSW.js",
-    "revision": null
-  }, {
+    "revision": "402b66900e731ca748771b6fc5e7a068"
+  },
+  {
     "url": "pwa-maskable-512x512.png",
-    "revision": null
-  }, {
+    "revision": "943760d17996141048b4c56382e62345"
+  },
+  {
     "url": "pwa-512x512.png",
-    "revision": null
-  }, {
+    "revision": "28fca41c4244df03cb5f18cb46d49505"
+  },
+  {
     "url": "pwa-192x192.png",
-    "revision": null
-  }, {
+    "revision": "6c4fbe4079c65855aac31c220854b7b5"
+  },
+  {
     "url": "index.html",
-    "revision": null
-  }, {
-    "url": "icon.svg",
-    "revision": null
-  }, {
+    "revision": "6beea3171da764bc0a0d4eaf6ab2fea8"
+  },
+  {
     "url": "firebase-messaging-sw.js",
-    "revision": null
-  }, {
+    "revision": "9327b398507f31c1625a572cf451a00f"
+  },
+  {
     "url": "apple-touch-icon.png",
-    "revision": null
-  }, {
+    "revision": "6fc6120331735470d1f8491cf9ba5c7c"
+  },
+  {
+    "url": "favicon.ico",
+    "revision": "670d439fbdb024b55bbce8d1261fb19e"
+  },
+  {
     "url": "js/rider.js",
     "revision": "7199529e52a85b2d924573374585a97a"
-  }, {
+  },
+  {
     "url": "css/styles.css",
-    "revision": null
-  }, {
+    "revision": "c20b226646df833f2fdee50d1ea926f4"
+  },
+  {
+    "url": "css/premium-3d-theme.css",
+    "revision": "619f6d840a5cc3e66e8333f4a765e19c"
+  },
+  {
     "url": "branding/rider/apple-touch-icon.png",
     "revision": "6fc6120331735470d1f8491cf9ba5c7c"
-  }, {
-    "url": "branding/rider/favicon.png",
-    "revision": "a75d08e0f6320cf895ba2d879b6d2476"
-  }, {
+  },
+  {
     "url": "branding/rider/rider-icon-192.png",
     "revision": "6c4fbe4079c65855aac31c220854b7b5"
-  }, {
+  },
+  {
     "url": "branding/rider/rider-icon-512.png",
     "revision": "28fca41c4244df03cb5f18cb46d49505"
-  }, {
+  },
+  {
     "url": "branding/rider/rider-maskable-512.png",
     "revision": "943760d17996141048b4c56382e62345"
-  }, {
+  },
+  {
+    "url": "branding/rider/favicon.png",
+    "revision": "a75d08e0f6320cf895ba2d879b6d2476"
+  },
+  {
     "url": "manifest.webmanifest",
     "revision": "80d2b49370d5ac69372bf0e88202ac75"
-  }], {});
+  }
+], {});
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html")));
   workbox.registerRoute(/^https:\/\/fonts\.googleapis\.com\/.*/i, new workbox.CacheFirst({
