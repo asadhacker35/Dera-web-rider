@@ -78,3 +78,28 @@ test('Express server serves rider app, static assets, SPA routes, and blocks pri
     await new Promise((resolve) => server.close(resolve));
   }
 });
+
+test('Rider UI enforces dark high-contrast header and mobile viewport containment classes', async () => {
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync('index.html', 'utf8');
+  const css = readFileSync('css/premium-theme.css', 'utf8');
+  const js = readFileSync('js/rider.js', 'utf8');
+
+  assert.match(html, /data-dera-app="rider"/);
+  assert.match(html, /viewport-fit=cover/);
+  assert.match(html, /overflow-x-clip/);
+
+  assert.match(css, /html\[data-dera-app="rider"\]\s+header\s*\{[\s\S]*background-color:\s*rgba\(8,\s*15,\s*33,\s*0\.96\)/);
+  assert.match(css, /\.rider-header-inner/);
+  assert.match(css, /\.rider-kpi-grid/);
+  assert.match(css, /\.rider-order-card/);
+
+  assert.match(js, /rider-shell/);
+  assert.match(js, /rider-header-inner/);
+  assert.match(js, /rider-header-actions/);
+  assert.match(js, /rider-alert-banner/);
+  assert.match(js, /rider-kpi-grid/);
+  assert.match(js, /rider-order-card/);
+  assert.match(js, /rider-cash-summary/);
+});
+

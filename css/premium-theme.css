@@ -72,17 +72,15 @@ html[data-dera-app="waiter"] {
   --dera-card-border: #EADFD3;
 }
 
-/* Rider Delivery Theme */
+/* Rider Delivery Theme — High-Contrast Night-Driving Operational Palette */
 html[data-dera-app="rider"] {
-  --dera-accent: #059669;
-  --dera-accent-secondary: #D97706;
-  --dera-ring-glow: rgba(5, 150, 105, 0.22);
-  --dera-canvas-bg:
-    radial-gradient(circle at 100% 0%, rgba(5, 150, 105, 0.08) 0%, transparent 40%),
-    linear-gradient(180deg, #F4FAF7 0%, #E9F4EE 100%);
-  --dera-glass-bg: rgba(250, 254, 252, 0.92);
-  --dera-glass-border: rgba(6, 78, 59, 0.10);
-  --dera-card-border: #D4E8DC;
+  --dera-accent: #10B981;
+  --dera-accent-secondary: #F59E0B;
+  --dera-ring-glow: rgba(16, 185, 129, 0.28);
+  --dera-canvas-bg: #060913;
+  --dera-glass-bg: rgba(8, 15, 33, 0.96);
+  --dera-glass-border: rgba(51, 65, 85, 0.75);
+  --dera-card-border: rgba(51, 65, 85, 0.65);
 }
 
 /* Dark Mode Atmospheric Tokens */
@@ -133,11 +131,10 @@ html[data-theme="dark"][data-dera-app="waiter"] {
 html.dark[data-dera-app="rider"],
 html[data-theme="dark"][data-dera-app="rider"] {
   --dera-ring-glow: rgba(16, 185, 129, 0.28);
-  --dera-canvas-bg:
-    radial-gradient(circle at 88% 0%, rgba(16, 185, 129, 0.10) 0%, transparent 44%),
-    linear-gradient(180deg, #07120F 0%, #0B1B16 100%);
-  --dera-glass-bg: rgba(7, 18, 15, 0.90);
-  --dera-glass-border: rgba(16, 185, 129, 0.18);
+  --dera-canvas-bg: #060913;
+  --dera-glass-bg: rgba(8, 15, 33, 0.96);
+  --dera-glass-border: rgba(51, 65, 85, 0.75);
+  --dera-card-border: rgba(51, 65, 85, 0.65);
 }
 
 body {
@@ -550,4 +547,192 @@ html[data-theme="dark"] :is(.bg-amber-400, .bg-yellow-300, .bg-yellow-400):not([
   a[class*="bg-"]:active {
     transform: none !important;
   }
+}
+
+/* ============================================================================
+ * 5. Rider App Mobile-First Viewport Containment & High-Contrast Layout
+ * ============================================================================ */
+
+html[data-dera-app="rider"],
+html[data-dera-app="rider"] body,
+html[data-dera-app="rider"] #root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  background-color: #060913;
+  color: #F1F5F9;
+}
+
+html[data-dera-app="rider"] .rider-shell {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+html[data-dera-app="rider"] header {
+  background-color: rgba(8, 15, 33, 0.96) !important;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.78) !important;
+  color: #F8FAFC;
+  width: 100%;
+  max-width: 100%;
+}
+
+html[data-dera-app="rider"] .rider-header-inner {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem 0.75rem;
+}
+
+html[data-dera-app="rider"] .rider-header-identity {
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+
+html[data-dera-app="rider"] .rider-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  html[data-dera-app="rider"] .rider-header {
+    padding: 0.625rem 0.875rem !important;
+  }
+
+  html[data-dera-app="rider"] .rider-header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.625rem;
+  }
+
+  html[data-dera-app="rider"] .rider-header-identity {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  html[data-dera-app="rider"] .rider-header-actions {
+    width: 100%;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(51, 65, 85, 0.6);
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  html[data-dera-app="rider"] .rider-header-actions > button {
+    min-height: 40px;
+    min-width: 40px;
+  }
+
+  html[data-dera-app="rider"] .rider-online-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 640px) {
+  html[data-dera-app="rider"] .rider-header-inner {
+    flex-wrap: nowrap;
+  }
+}
+
+html[data-dera-app="rider"] .rider-alert-banner {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem 0.75rem;
+}
+
+html[data-dera-app="rider"] .rider-alert-text {
+  flex: 1 1 12.5rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+  line-height: 1.45;
+}
+
+html[data-dera-app="rider"] .rider-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  width: 100%;
+}
+
+html[data-dera-app="rider"] .rider-kpi-grid > button {
+  min-width: 0;
+  width: 100%;
+  padding: 0.875rem;
+}
+
+html[data-dera-app="rider"] .rider-kpi-value {
+  font-size: clamp(1.15rem, 4.8vw, 1.5rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+html[data-dera-app="rider"] .rider-order-card {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0.95rem 1rem;
+}
+
+html[data-dera-app="rider"] .rider-order-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.625rem;
+  width: 100%;
+  min-width: 0;
+}
+
+html[data-dera-app="rider"] .rider-order-card-left {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+html[data-dera-app="rider"] .rider-order-card-right {
+  flex-shrink: 0;
+  text-align: right;
+  max-width: 45%;
+}
+
+html[data-dera-app="rider"] .rider-order-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem 0.75rem;
+  padding-top: 0.375rem;
+  border-top: 1px solid rgba(51, 65, 85, 0.55);
+}
+
+html[data-dera-app="rider"] .rider-cash-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+
+html[data-dera-app="rider"] .rider-cash-summary > div {
+  min-width: 0;
+  padding: 0.65rem 0.6rem;
+}
+
+html[data-dera-app="rider"] .rider-cash-summary .tabular-nums {
+  font-size: clamp(0.85rem, 3.6vw, 1.125rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+html[data-dera-app="rider"] main,
+html[data-dera-app="rider"] section {
+  overflow-x: clip;
 }
